@@ -56,6 +56,7 @@ export const IpcChannel = {
   GetChatPermissions: 'radar:get-chat-permissions',
   SetPermissionMode: 'radar:set-permission-mode',
   GetChatDevices: 'radar:get-chat-devices',
+  GetChatPullRequests: 'radar:get-chat-pull-requests',
   FocusChatEmulator: 'radar:focus-chat-emulator',
   ListOpenEmulators: 'radar:list-open-emulators',
   CloseAllEmulators: 'radar:close-all-emulators',

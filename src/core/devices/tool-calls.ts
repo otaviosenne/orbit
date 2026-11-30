@@ -32,12 +32,12 @@ function attachResult(calls: ToolCall[], index: number | undefined, text: string
   if (index !== undefined && call !== undefined) calls[index] = { ...call, resultText: text };
 }
 
-function contentBlocks(record: TranscriptRecord): readonly ContentBlock[] {
+export function contentBlocks(record: TranscriptRecord): readonly ContentBlock[] {
   const content = record.message?.content;
   return Array.isArray(content) ? content : [];
 }
 
-function blockText(content: string | readonly ContentBlock[] | undefined): string {
+export function blockText(content: string | readonly ContentBlock[] | undefined): string {
   if (typeof content === 'string') return content;
   if (content === undefined) return '';
   return content.map((block: ContentBlock) => (block.type === 'text' ? (block.text ?? '') : '')).join('\n');

@@ -1,3 +1,4 @@
+import type { PullRequestLink } from './pull-requests';
 import type { NightShutdownState } from './night-shutdown';
 import type { TypingAnswer } from './typing-answer';
 import type { TypingRequest } from './typing-request';
@@ -598,6 +599,8 @@ export interface RadarApi {
   setPermissionMode(sessionId: string, mode: CycledPermissionMode): Promise<ActionResult>;
   // The emulator and browser tab the chat worked with that are still open, for the panel's and the cards' device buttons.
   getChatDevices(sessionId: string): Promise<ChatDevices>;
+  // The pull requests the chat (or one of its agents) opened or merged, for the panel's merge counter.
+  getChatPullRequests(sessionId: string): Promise<PullRequestLink[]>;
   // Focuses the chat's emulator window, switching to its workspace.
   focusChatEmulator(sessionId: string): Promise<DeviceFocus>;
   // The Android emulators open on this desktop, named "<avd>:<port>"; always empty in Orbit Web.

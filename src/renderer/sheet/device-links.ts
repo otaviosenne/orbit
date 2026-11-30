@@ -17,7 +17,6 @@ const MIN_REFRESH_MS: number = 1500;
 // The header's Emulator and Browser pills: shown only while the chat's emulator window or Chrome tab is open.
 // On the desktop each takes the user straight to it; on Orbit Web each copies the address a phone can open instead.
 export class DeviceLinks {
-  private readonly root: HTMLElement = requireElement('#sheet-devices');
   private readonly emulator: HTMLButtonElement = requireElement('#action-emulator');
   private readonly browser: HTMLButtonElement = requireElement('#action-browser');
   private readonly servers: HTMLButtonElement = requireElement('#action-servers');
@@ -68,7 +67,6 @@ export class DeviceLinks {
     this.emulator.hidden = devices.emulator === null;
     this.browser.hidden = devices.browser === null;
     this.servers.hidden = devices.servers.length === 0;
-    this.root.hidden = devices.emulator === null && devices.browser === null && devices.servers.length === 0;
     if (devices.servers.length > 0) setTip(this.servers, { title: "Copy the address of one of this chat's servers", lines: serverLines(devices.servers) });
     const isWeb: boolean = isWebHost();
     if (devices.emulator !== null) setTip(this.emulator, { title: isWeb ? "Copy the Metro address of this chat's emulator" : "Go to this chat's emulator", lines: emulatorLines(devices.emulator) });

@@ -1,3 +1,4 @@
+import type { PullRequestLink } from '../shared/pull-requests';
 import type { NightShutdownState } from '../shared/night-shutdown';
 import type { TypingAnswer } from '../shared/typing-answer';
 import type { ShutdownPlan, ShutdownPlanState } from '../shared/shutdown-plan';
@@ -126,6 +127,7 @@ export function createHttpRadar(call: RemoteCall, voice: RemoteVoice): RadarApi 
     setPermissionMode: (sessionId: string, mode: CycledPermissionMode): Promise<ActionResult> => call('SetPermissionMode', [sessionId, mode]),
     // The device buttons show on the web too, but copy the device's address: focusing moves the desktop's windows.
     getChatDevices: (sessionId: string): Promise<ChatDevices> => call('GetChatDevices', [sessionId]),
+    getChatPullRequests: (sessionId: string): Promise<PullRequestLink[]> => call('GetChatPullRequests', [sessionId]),
     focusChatEmulator: (): Promise<DeviceFocus> => Promise.resolve('missing'),
     listOpenEmulators: (): Promise<string[]> => Promise.resolve([]),
     closeAllEmulators: (): Promise<number> => Promise.resolve(0),

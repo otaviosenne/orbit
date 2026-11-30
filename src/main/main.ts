@@ -20,6 +20,7 @@ import { WaylandClipboard } from './shared-clipboard/wayland-clipboard';
 import { showCopiedFromPhoneNotification } from './notifications/phone-copy-notification';
 import { buildSharedRoutes } from './routes/shared-routes';
 import { ChatDeviceService } from './devices/chat-devices';
+import { ChatPullRequests } from '../core/pull-requests/chat-pull-requests';
 import type { SharedRoutes } from './routes/shared-routes';
 import { claimSingleInstance } from './single-instance';
 import { createRadarWindow } from './window';
@@ -62,7 +63,7 @@ async function start(): Promise<void> {
     pausedChats: new ShutdownPausedChats(join(app.getPath('userData'), SHUTDOWN_PAUSED_FILE)),
   });
   await shutdown.start();
-  const services: RadarServices = { radar, usage: new UsageService(), dictation, chatWindows: new ChatWindows(), computer: new Computer(), devices: new ChatDeviceService(radar), pastChats, timelineHistory, resources: new ResourceSampler(), boardState, shutdown };
+  const services: RadarServices = { radar, usage: new UsageService(), dictation, chatWindows: new ChatWindows(), computer: new Computer(), devices: new ChatDeviceService(radar), pullRequests: new ChatPullRequests((sessionId: string) => radar.transcriptPath(sessionId)), pastChats, timelineHistory, resources: new ResourceSampler(), boardState, shutdown };
   // One table answers the desktop window over IPC and Orbit Web over HTTP.
   const routes: SharedRoutes = buildSharedRoutes(services);
   registerIpcHandlers(services, routes);

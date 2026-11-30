@@ -1,3 +1,5 @@
+import type { PullRequestLink } from '../shared/pull-requests';
+import { demoChatPullRequests } from './demo-pull-requests';
 import { demoShutdown } from './demo-shutdown';
 import type { ShutdownPlanState } from '../shared/shutdown-plan';
 import type {
@@ -116,6 +118,7 @@ export const DEMO_ROUTES: Readonly<Record<InvokeChannel, DemoRoute>> = {
   GetChatPermissions: (): ChatPermissions => demoChatPermissions(),
   SetPermissionMode: (): ActionResult => DONE,
   GetChatDevices: (sessionId: unknown): ChatDevices => demoChatDevices(sessionId),
+  GetChatPullRequests: (sessionId: unknown): PullRequestLink[] => demoChatPullRequests(sessionId),
   // Focusing would move the user's own screen to a window the demo only pretends exists.
   FocusChatEmulator: (): DeviceFocus => 'exact',
   // Closing real emulators from a demo would be a surprise; the list is made up and closing reaches all of it.

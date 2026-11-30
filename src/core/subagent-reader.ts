@@ -95,6 +95,6 @@ export function subagentMetaPath(transcriptPath: string, agentId: string): strin
   return AGENT_ID.test(agentId) ? join(subagentDirectory(transcriptPath), `${AGENT_FILE_PREFIX}${agentId}${META_SUFFIX}`) : null;
 }
 
-function subagentDirectory(transcriptPath: string): string {
+export function subagentDirectory(transcriptPath: string): string {
   return join(transcriptPath.slice(0, -TRANSCRIPT_SUFFIX.length), 'subagents');
 }

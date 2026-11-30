@@ -29,12 +29,13 @@ export async function readHead(path: string, maxBytes: number): Promise<string> 
   });
 }
 
-// Returns only complete lines, so a line still being written is picked up on the next read.
-export async function readCompleteLinesFrom(path: string, offset: number): Promise<RangeText> {
+// Returns only complete lines, so a line still being written is picked up on the next read. With maxBytes, reads at
+// most that much (fewer whole lines); a single line longer than it yields nothing.
+export async function readCompleteLinesFrom(path: string, offset: number, maxBytes: number = Number.POSITIVE_INFINITY): Promise<RangeText> {
   return withFile(path, async (handle: FileHandle): Promise<RangeText> => {
     const { size } = await handle.stat();
     if (size <= offset) return { text: '', consumedBytes: 0 };
-    const buffer: Buffer = Buffer.alloc(size - offset);
+    const buffer: Buffer = Buffer.alloc(Math.min(size - offset, maxBytes));
     await handle.read(buffer, 0, buffer.length, offset);
     const lastNewline: number = buffer.lastIndexOf(NEWLINE);
     if (lastNewline === -1) return { text: '', consumedBytes: 0 };

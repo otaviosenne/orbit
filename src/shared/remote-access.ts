@@ -80,6 +80,8 @@ export const REMOTE_ACCESS = {
   SetPermissionMode: 'action',
   // The chat's emulator and Chrome tab, with the tunnel addresses Orbit Web copies for them; changes nothing.
   GetChatDevices: 'read',
+  // The pull requests the chat opened or merged, as GitHub sees them; changes nothing.
+  GetChatPullRequests: 'read',
   // Focusing moves windows on the desktop's screen; on the web the same buttons copy the address instead.
   FocusChatEmulator: 'desktop',
   ListOpenEmulators: 'desktop',

@@ -28,6 +28,7 @@ import { ThreadScroller } from './thread-scroller';
 import { ThreadZoom } from './thread-zoom';
 import { WorkingIndicator } from './working-indicator';
 import { DeviceLinks } from './device-links';
+import { PullRequestCounter } from './pull-request-counter';
 import { ChatSettingsPopover } from './settings/chat-settings-popover';
 import { RenameForm } from './rename-form';
 import { listenForSpaceToTalk } from './space-to-talk';
@@ -91,6 +92,8 @@ export class ChatSheet {
   private readonly settings: ChatSettingsPopover;
   // The Emulator and Browser pills, for a chat that tests on an emulator or in Chrome.
   private readonly devices: DeviceLinks = new DeviceLinks((text: string, isError: boolean): void => this.showStatus(text, isError));
+  // How many of the chat's pull requests are merged and still open, beside the device pills; closed chats keep it.
+  private readonly pulls: PullRequestCounter = new PullRequestCounter();
   // Under the header: a request for the go-ahead on main or a release (blue), and local CI running (green).
   private readonly approval: ApprovalBar = new ApprovalBar(requireElement('#approval-bar'), {
     answer: (pid, answer) => window.radar.answerApproval(pid, answer),
@@ -294,6 +297,7 @@ export class ChatSheet {
     // A closed chat drives nothing any more, so it gets no device buttons.
     if (this.isShowingClosed) this.devices.clear();
     else this.devices.follow(chat.sessionId);
+    this.pulls.follow(chat.sessionId);
     this.approval.show(this.isShowingClosed ? null : chat);
     this.ask.show(this.isShowingClosed ? null : chat);
     this.typing.show(this.isShowingClosed ? null : chat);
@@ -347,6 +351,7 @@ export class ChatSheet {
     this.colors.hide();
     this.settings.forget();
     this.devices.clear();
+    this.pulls.clear();
     this.placeholder.clear();
     this.composer.followDictationTarget(this.dictationTarget());
     // A hidden composer that kept the caret would make every key count as typing, so the board's arrows did nothing.
@@ -392,6 +397,7 @@ export class ChatSheet {
     this.colors.hide();
     this.settings.forget();
     this.devices.clear();
+    this.pulls.clear();
     this.composer.reset();
     this.status.textContent = '';
   }

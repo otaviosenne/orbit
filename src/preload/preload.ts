@@ -1,3 +1,4 @@
+import type { PullRequestLink } from '../shared/pull-requests';
 import type { NightShutdownState } from '../shared/night-shutdown';
 import type { TypingAnswer } from '../shared/typing-answer';
 import type { ShutdownPlan, ShutdownPlanState } from '../shared/shutdown-plan';
@@ -125,6 +126,7 @@ const api: RadarApi = {
   setPermissionMode: (sessionId: string, mode: CycledPermissionMode): Promise<ActionResult> =>
     ipcRenderer.invoke(IpcChannel.SetPermissionMode, sessionId, mode),
   getChatDevices: (sessionId: string): Promise<ChatDevices> => ipcRenderer.invoke(IpcChannel.GetChatDevices, sessionId),
+  getChatPullRequests: (sessionId: string): Promise<PullRequestLink[]> => ipcRenderer.invoke(IpcChannel.GetChatPullRequests, sessionId),
   focusChatEmulator: (sessionId: string): Promise<DeviceFocus> => ipcRenderer.invoke(IpcChannel.FocusChatEmulator, sessionId),
   listOpenEmulators: (): Promise<string[]> => ipcRenderer.invoke(IpcChannel.ListOpenEmulators),
   closeAllEmulators: (): Promise<number> => ipcRenderer.invoke(IpcChannel.CloseAllEmulators),

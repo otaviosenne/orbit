@@ -177,6 +177,10 @@ export class ChatRadar {
     return transcript === null ? null : this.permissionReader.read(transcript);
   }
 
+  transcriptPath(sessionId: string): Promise<string | null> {
+    return this.locator.locate(sessionId);
+  }
+
   // The emulators and Claude in Chrome tab the chat has worked with, for the panel's Emulator and Browser buttons.
   async deviceReferences(sessionId: string): Promise<DeviceReferences> {
     const transcript: string | null = await this.locator.locate(sessionId);

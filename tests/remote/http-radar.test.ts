@@ -65,6 +65,7 @@ const CASES: readonly [(radar: RadarApi) => unknown, RemoteChannel, readonly unk
   [(radar) => radar.setPermissionMode(SESSION, 'plan'), 'SetPermissionMode', [SESSION, 'plan']],
   [(radar) => radar.getChatResources(), 'GetChatResources', []],
   [(radar) => radar.getChatDevices(SESSION), 'GetChatDevices', [SESSION]],
+  [(radar) => radar.getChatPullRequests(SESSION), 'GetChatPullRequests', [SESSION]],
   [(radar) => radar.getBoardState(7), 'GetBoardState', [7]],
   [(radar) => radar.getComputerStatus(), 'GetComputerStatus', []],
   [(radar) => radar.runComputerAction({ kind: 'mute' }), 'RunComputerAction', [{ kind: 'mute' }]],

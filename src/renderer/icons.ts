@@ -1,3 +1,4 @@
+import gitMerge from '@phosphor-icons/core/assets/regular/git-merge.svg';
 import microphone from '@phosphor-icons/core/assets/fill/microphone-fill.svg';
 import arrowOut from '@phosphor-icons/core/assets/regular/arrow-square-out.svg';
 import close from '@phosphor-icons/core/assets/regular/x.svg';
@@ -54,6 +55,7 @@ export const PENCIL_ICON: string = pencil;
 export const GEAR_ICON: string = gear;
 export const ANDROID_ICON: string = androidLogo;
 export const BROWSER_ICON: string = globe;
+export const MERGE_ICON: string = gitMerge;
 export const PHONE_ICON: string = phone;
 export const PALETTE_ICON: string = palette;
 export const GAUGE_ICON: string = gauge;

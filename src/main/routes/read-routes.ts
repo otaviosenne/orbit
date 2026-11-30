@@ -20,13 +20,14 @@ import type { ComputerStatus } from '../../shared/computer';
 import type { RouteServices } from './route-services';
 import { textArg } from './route-args';
 import { NO_DEVICES } from '../devices/chat-devices';
+import type { PullRequestLink } from '../../shared/pull-requests';
 
 type ReadChannel = { [K in RemoteChannel]: (typeof REMOTE_ACCESS)[K] extends 'read' ? K : never }[RemoteChannel];
 // The chat settings popover's reads live with its actions in chat-settings-routes.ts.
 type SettingsRead = 'GetChatSettings' | 'ListSkills' | 'ListMcpServers' | 'GetChatPermissions';
 
 // Session ids are searched for as file names, so anything but a real one gets an empty answer.
-export function readRoutes({ radar, usage, pastChats, timelineHistory, resources, boardState, computer, devices, shutdown }: RouteServices): Readonly<Record<Exclude<ReadChannel, SettingsRead>, Route>> {
+export function readRoutes({ radar, usage, pastChats, timelineHistory, resources, boardState, computer, devices, pullRequests, shutdown }: RouteServices): Readonly<Record<Exclude<ReadChannel, SettingsRead>, Route>> {
   return {
     GetChats: (): Promise<ChatSnapshot[]> => radar.chats(),
     GetTranscript: (sessionId: unknown, limit: unknown): Promise<TranscriptItem[]> =>
@@ -56,5 +57,7 @@ export function readRoutes({ radar, usage, pastChats, timelineHistory, resources
     GetNightShutdown: (): Promise<NightShutdownState> => nightShutdownState(),
     GetChatDevices: (sessionId: unknown): Promise<ChatDevices> =>
       isSessionId(sessionId) ? devices.devicesOf(sessionId) : Promise.resolve(NO_DEVICES),
+    GetChatPullRequests: (sessionId: unknown): Promise<PullRequestLink[]> =>
+      isSessionId(sessionId) ? pullRequests.of(sessionId) : Promise.resolve([]),
   };
 }

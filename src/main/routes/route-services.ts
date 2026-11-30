@@ -1,6 +1,7 @@
 import type { ChatWindows } from '../chat-windows';
 import type { Computer } from '../computer/computer';
 import type { ChatDeviceService } from '../devices/chat-devices';
+import type { ChatPullRequests } from '../../core/pull-requests/chat-pull-requests';
 import type { BoardStateStore } from '../board-state/board-state-store';
 import type { ChatRadar } from '../../core/chat-radar';
 import type { ResourceSampler } from '../../core/resources/resource-sampler';
@@ -20,5 +21,6 @@ export interface RouteServices {
   readonly chatWindows: ChatWindows;
   readonly computer: Computer;
   readonly devices: ChatDeviceService;
+  readonly pullRequests: ChatPullRequests;
   readonly shutdown: ShutdownScheduler;
 }
