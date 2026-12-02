@@ -1,6 +1,7 @@
-import type { MessageItem, TranscriptItem } from '../../shared/types';
+import type { MessageImage, MessageItem, TranscriptItem } from '../../shared/types';
 import { element } from '../dom';
 import { renderMessage } from '../sheet/transcript/message-bubble';
+import type { ImageLookup } from '../sheet/transcript/message-thumbnails';
 import { lastMessage } from './last-message';
 
 // Resting on a card this long opens the preview; passing over cards on the way somewhere else does not.
@@ -95,9 +96,12 @@ export class CardPreview {
     const message: MessageItem | null = lastMessage(items);
     const card: HTMLElement | null = this.board.querySelector<HTMLElement>(`${CARD_SELECTOR}[data-session="${CSS.escape(sessionId)}"]`);
     if (message === null || card === null || generation !== this.generation || this.hovered !== sessionId) return;
+    // Fetched before the bubble is shown, so it opens with its pictures and is placed at its final size.
+    const images: ImageLookup = await imagesOf(sessionId, message.images);
+    if (generation !== this.generation || this.hovered !== sessionId) return;
     // The card is only read for its colors; the preview opens at the pointer.
     for (const property of COLOR_PROPERTIES) this.root.style.setProperty(property, card.style.getPropertyValue(property));
-    this.root.replaceChildren(renderMessage(message, (): undefined => undefined));
+    this.root.replaceChildren(renderMessage(message, images));
     this.root.hidden = false;
     this.place();
   }
@@ -113,5 +117,11 @@ export class CardPreview {
     this.root.style.left = `${Math.max(EDGE_PX, left)}px`;
     this.root.style.top = `${Math.max(EDGE_PX, top)}px`;
   }
+}
 
+// The message's pictures by key; one that cannot be read stays an empty thumbnail, as in the thread.
+async function imagesOf(sessionId: string, images: readonly MessageImage[]): Promise<ImageLookup> {
+  const sources: Map<string, string | null> = new Map(await Promise.all(images.map(async (image: MessageImage): Promise<[string, string | null]> =>
+    [image.key, await window.radar.getImage(sessionId, image.key).catch((): null => null)])));
+  return (key: string): string | undefined => sources.get(key) ?? undefined;
 }
